@@ -14,12 +14,16 @@ Here are the upcoming features we aim to implement, in a rough order that we aim
 
 - Lua 5.1 [52] (older games) and 5.2 [51] (newer games) integration for creating/running/opening lua/lenc scripts for all games.
 - INT: Game encryption keys, names, IDs and Blowfish.
+- INT: Logging system to console, UI console, disk (optional), ...
 - INT: Data Streams and URLs for internal use. Abstraction of file streams allowing for thread safe, memory, file, container, legacy, archive, network(?) streams.
 - Meta system: for reading/writing meta stream files (most files inside .ttarch2/.ttarch). Heavy use of version CRCs for game matching.
 - TTArchive2 format (.ttarch2) using the data stream API.
 - Continuous development of all formats for each game of meta stream files (d3dtx,d3dmesh,dlg,chore,anm,aam,imap,...)
+- Modding LUA scripting, INT: ScriptManager API and telltale luaXXX function implementations.
 - TTArchive format (.ttarch)
 - T3FXPACK T3EffectPackage files for newer game compiled shader packs
 - T3FXB T3EffectBinary files for older game compiled shader files
 - FMOD SoundBank integration
 - EventStorage (.estore/.epage) files
+
+At the same time as each of the features, we aim to implement corresponding UI editors for the user interface as well as script APIs for Lua.
