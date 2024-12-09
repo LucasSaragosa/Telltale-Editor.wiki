@@ -12,7 +12,7 @@ Here are the features which have been implemented and are available to be built 
 
 Here are the upcoming features we aim to implement, in a rough order that we aim to implement them in. 
 
-- Lua 5.1 [52] (older games) and 5.2 [51] (newer games) integration for creating/running/opening lua/lenc scripts for all games.
+- Lua 5.1 [51] (older games) and 5.2 [52] (newer games) integration for creating/running/opening lua/lenc scripts for all games.
 - INT: Game encryption keys, names, IDs and Blowfish.
 - INT: Logging system to console, UI console, disk (optional), ...
 - INT: Data Streams and URLs for internal use. Abstraction of file streams allowing for thread safe, memory, file, container, legacy, archive, network(?) streams.
