@@ -2,7 +2,9 @@
 
 The scripting system is responsible for executing, compiling and decompiling scripts. One of the key points here is also that this system needs to be able to manage multiple Lua versions at runtime. See [lua versions](#game-lua-versions) below for each game. There are three versions used: 5.0.2, 5.1.4, 5.2.3. 
 
+## C++ API
 
+The API is split into two sections, the high and low level API. The LuaManager class manages low level versioning and represents a version independent lua_State. No direct lua accesses can be made, unless through this class. This provides the functionality. The ScriptManager namespace is the high level API. Taking it the LuaManager (state) it provides higher level utilities such as decrypting and formatting Telltale scripts.
 
 ## Game Lua Versions
 
