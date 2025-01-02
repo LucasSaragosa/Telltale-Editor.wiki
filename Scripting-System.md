@@ -33,6 +33,10 @@ Below are the valid platform name strings that can be used:
 11. Vita (PS Vita)
 12. WiiU
 
+## Class Registration
+
+Classes (ie meta types, MetaClassDescription) are all registered in the class registration script, namely Classes.lua. This tends to delegate work for each game in that game's subfolder alongside that script. View that script for examples of how it works, as it is heavily documented.
+
 ## C++ API
 
 The API is split into two sections, the high and low level API. The LuaManager class manages low level versioning and represents a version independent lua_State. No direct lua accesses can be made, unless through this class. This provides the functionality. The ScriptManager namespace is the high level API. Taking it the LuaManager (state) it provides higher level utilities such as decrypting and formatting Telltale scripts.
