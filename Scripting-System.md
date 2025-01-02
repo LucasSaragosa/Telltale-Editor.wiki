@@ -2,6 +2,37 @@
 
 The scripting system is responsible for executing, compiling and decompiling scripts. One of the key points here is also that this system needs to be able to manage multiple Lua versions at runtime. See [lua versions](#game-lua-versions) below for each game. There are three versions used: 5.0.2, 5.1.4, 5.2.3. 
 
+## Library Scripts
+
+All library lua scripts can be found in the Dev folder in the repo. The [game registration script](#game-registration) as well as [classes registration script](#class-registration) can be found there. These are compiled into ZIP archives in releases. These scripts are responsible for all cross-platform and cross-game class definitions. Each game and platform (these, as well as a vendor, create what we call a 'game snapshot') has a specific set of classes in the game engine, in which each of them can be serialised with a specific file extension (eg d3dmesh). Follow the classes script for how this works.
+
+## Game Registration
+
+All games are registered along with all of their associated data (lua versions, encryption keys, IDs, etc) in the Games.lua script. Each game table has to have the following keys:
+
+1. Name: Full name of the game
+2. ID: Short ID for the game which is unique. This should normally be if possible 2 to 4 characters followed by the season number (eg 100).
+3. DefaultMetaVersion: The string meta version used for serialising classes. eg 'MBIN' and 'MSV6'.
+4. LuaVersion: Must be one of '5.0.2', '5.1.4' or '5.2.3'.
+5. Key: This is either a string if the key is for all games, or a map of platform name to encryption key. Should be a hexadecimal upper case string where each byte is exactly two characters (eg AA or 01). See [platforms](#valid-platforms) for a list of the valid platform names.
+
+## Valid platforms
+
+Below are the valid platform name strings that can be used:
+
+1. MacOS
+2. PC (for Windows)
+3. Linux
+4. PS3
+5. PS4
+6. XBOne (Xbox One)
+7. NX (Nintendo Switch)
+8. iPad (includes iPhone releases)
+9. Wii
+10. Andriod
+11. Vita (PS Vita)
+12. WiiU
+
 ## C++ API
 
 The API is split into two sections, the high and low level API. The LuaManager class manages low level versioning and represents a version independent lua_State. No direct lua accesses can be made, unless through this class. This provides the functionality. The ScriptManager namespace is the high level API. Taking it the LuaManager (state) it provides higher level utilities such as decrypting and formatting Telltale scripts.
