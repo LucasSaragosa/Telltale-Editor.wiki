@@ -29,7 +29,7 @@ Below are the valid platform name strings that can be used:
 7. NX (Nintendo Switch)
 8. iPad (includes iPhone releases)
 9. Wii
-10. Andriod
+10. Android
 11. Vita (PS Vita)
 12. WiiU
 
