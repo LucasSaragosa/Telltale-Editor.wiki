@@ -39,7 +39,7 @@ Classes (ie meta types, MetaClassDescription) are all registered in the class re
 
 ## C++ API
 
-The API is split into two sections, the high and low level API. The LuaManager class manages low level versioning and represents a version independent lua_State. No direct lua accesses can be made, unless through this class. This provides the functionality. The ScriptManager namespace is the high level API. Taking it the LuaManager (state) it provides higher level utilities such as decrypting and formatting Telltale scripts.
+The API is split into two sections, the high and low level API. The LuaManager class manages low level versioning and represents a version independent lua_State. No direct lua accesses can be made, unless through this class. This provides the functionality. The ScriptManager namespace is the high level API. Passing it the LuaManager (state) it provides higher level utilities such as decrypting and formatting Telltale scripts.
 
 ## Game Lua Versions
 
