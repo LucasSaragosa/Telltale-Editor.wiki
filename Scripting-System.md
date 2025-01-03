@@ -27,7 +27,7 @@ Below are the valid platform name strings that can be used:
 5. PS4
 6. XBOne (Xbox One)
 7. NX (Nintendo Switch)
-8. iPad (includes iPhone releases)
+8. iPhone (includes iPad releases)
 9. Wii
 10. Android
 11. Vita (PS Vita)
