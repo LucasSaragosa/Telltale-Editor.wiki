@@ -14,7 +14,7 @@ All games are registered along with all of their associated data (lua versions, 
 2. ID: Short ID for the game which is unique. This should normally be if possible 2 to 4 characters followed by the season number (eg 100).
 3. DefaultMetaVersion: The string meta version used for serialising classes. eg 'MBIN' and 'MSV6'.
 4. LuaVersion: Must be one of '5.0.2', '5.1.4' or '5.2.3'.
-5. Key: This is either a string if the key is for all games, or a map of platform name to encryption key. Should be a hexadecimal upper case string where each byte is exactly two characters (eg AA or 01). See [platforms](#valid-platforms) for a list of the valid platform names.
+5. Key: This is either a string if the key is for all games, or a map of platform name to encryption key. Should be a hexadecimal upper case string where each byte is exactly two characters (eg AA or 01). See [platforms](#valid-platforms) for a list of the valid platform names. Leave this key as '00' if we know there is one or are unsure but do not have the encryption key. This will error on load to ensure no crashes.
 
 ## Valid platforms
 
