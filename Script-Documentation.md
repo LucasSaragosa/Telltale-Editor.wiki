@@ -8,4 +8,8 @@ You use `require("filename")` as normal. By prefixing the filename string with '
 
 ## Documentation
 
-The documentation for script functionality is provided in here on the wiki on the [editor documentation](#editor-documentation) page and on the [engine documentation](#tool-documentation) page. Since there are many games by Telltale, the required functions and constants for each game will vary. Too see what is provided for a game, go to the Dev folder in the repository (or the ZIP of all library scripts within a release), then the Game folder, then the game ID folder of the game you want to view, and then all of the documentation is in the scripts which register tool functionality for a specific system in the game engine (such as LuaContainer.lua). These scripts begin with 'Lua', scripts without this prefix are likely scripts which register file format descriptions (meta classes) or other functionality related to the internal workings.
+The documentation for script functionality is provided on the git-book documentation which can be found below.
+
+[Gitbook Documentation](https://telltale-editor.gitbook.io/documentation-for-the-telltale-editor)
+
+ Since there are many games by Telltale, the required functions and constants for each game will vary. Too see what is provided for a game, go to the Dev folder in the repository (or the ZIP of all library scripts within a release), then the Game folder, then the game ID folder of the game you want to view, and then all of the documentation is in the scripts which register tool functionality for a specific system in the game engine (such as LuaContainer.lua). These scripts begin with 'Lua', scripts without this prefix are likely scripts which register file format descriptions (meta classes) or other functionality related to the internal workings.
