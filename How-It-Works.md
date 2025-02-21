@@ -37,7 +37,7 @@ Other formats don't use this, such as shaders and FMOD sound banks. These howeve
 
 ## Ways of using the library
 
-The library is designed in a way that it is customisable. The main function in Main.cpp inside the editor just runs the editor main, which you can change to do what you want.
+The library is designed in a way that it is customisable. The TelltaleEditor class represents the state of the editor and optionally its UI. The UI is by default run but can be changed to not. This class not only manages the UI but most importantly the submission of jobs to facilitate modding commands, such as extracting archives and creating files. Communicate with the library from C++ (if you wish) using this class. It is advised to use modding scripts though.
 
 You can do the following out of the box:
 
