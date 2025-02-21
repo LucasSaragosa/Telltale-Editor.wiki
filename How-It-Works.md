@@ -3,6 +3,8 @@
 1. [Build System](#build-system)
 2. [Project structure](#project-structure)
 3. [Overview and File Formats](#telltale-formats)
+4. [Ways of using this project](#Ways-of-using-the-library)
+5. [Running Scenes](#scene-api)
 
 ## Build System
 
@@ -32,3 +34,27 @@ The Telltale Editor class inside TelltaleEditor.hpp is where this is found. Like
 The tool library is what deals with all of the file formats. The Meta system is the most important part of it. Most telltale files use this format. These files are called meta streams are a binary version of the reflected type. Telltale have their own reflection API, called Meta, and this system just holds a snapshot of all the classes, members and their state of the game engine. Meta streams are byte streams serialised  into a file and just hold a snapshot (ie a file) of the class. One class is typically serialised to a meta stream and it can contain many subclasses and arrays of members inside that class. These all of course eventually boil down the intrinsic types, ie strings and integer types. 
 
 Other formats don't use this, such as shaders and FMOD sound banks. These however are the exception. The Meta C++ API of this library is relatively simple and can be followed in the source by the many comments. The idea is you find a class index by its name or hash (eg 'D3DMesh') and then you can create - and copy - instances of that class. You can then read and write serialise that class, ie load a file into that instance or save the snapshot of that instance to a file.
+
+## Ways of using the library
+
+The library is designed in a way that it is customisable. The main function in Main.cpp inside the editor just runs the editor main, which you can change to do what you want.
+
+You can do the following out of the box:
+
+1. Run the executable with no command line arguments, running it as default,
+2. Run the executable with command line arguments, running custom high-level scripts to aid modding or executing specific commands,
+3. Modify the code to do more advanced modding, for example you can run custom scenes in a custom way modifying existing C++ code.
+
+See the section on command line arguments in the main wiki page. You can do loads from there without needing to modify any C/C++ code.
+
+## Running scenes
+
+One of the core aims of this project is to be able to run scenes. This part of the library is inside the Editor sub-project as it is more high level and doesn't care about the file formats and indifferences between different game engine versions. 
+
+Inside the renderer, the RenderContext class represents a renderable window on the users device that can run have the scene renderer and run into. Multiple scenes can be run from this one render context in a stack format, scenes higher in the stack rendered last, in essence being overlayed. 
+
+The way this is done is by first creating a render context and this will create a window for the user. Then you push a scene to it. The scene pushed is the owned internally and there is no way of accessing it externally. It is not thread safe if you were to. To communicate with the running scene, you post scene messages to the scene (see SceneMessage struct in the same header file).
+
+The scene runtime is managed completely by the render context it is owned by. The render context uses the job system and is a multithreaded double-buffered frame renderer where the generic agent updates and animation, etc, is run asynchronously and then rendered on the main thread. At one time, frame N is being rendered on the main thread (while in an render context update call) and frame N + 1 is being processed asynchronously simultaneously. 
+
+Using a render context is very simple and just involves constructing it, posting a scene to it, and keeping on calling update to move on to the next frame.
