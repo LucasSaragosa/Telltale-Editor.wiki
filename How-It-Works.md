@@ -2,9 +2,11 @@
 
 1. [Build System](#build-system)
 2. [Project structure](#project-structure)
-3. [Overview and File Formats](#telltale-formats)
-4. [Ways of using this project](#Ways-of-using-the-library)
-5. [Running Scenes](#scene-api)
+3. [Overview](#overview)
+4. [Overview and File Formats](#telltale-formats)
+5. [Ways of using this project](#Ways-of-using-the-library)
+6. [Running Scenes](#scene-api)
+7. [Lua Scripting & Documentation](#scripting)
 
 ## Build System
 
@@ -28,6 +30,26 @@ This context should be created only once. It holds the state of the Lua runtime,
 
 On the other hand, the **editor** project is what contains all of the UI related code as well as executable runtime code. This manages command line arguments to the executable, and most importantly the management of how jobs are executed. 
 The Telltale Editor class inside TelltaleEditor.hpp is where this is found. Like the tool context, only once instance can be present. This will create a tool context internally. By instantiating this, you can then execute command line arguments, any job, UI updates, etc. This represents the state of the actual editor application (including user configurations etc).
+
+## Overview
+
+At the core of the Telltale Editor, it comes down to the simple workflow of how files are edited. The list below shows the common way of how we would preview a mesh:
+
+1. Create the editor context (TelltaleEditor class),
+2. Create a render context (RenderContext class) which creates a window on your computer which it will be rendered to,
+3. Load a D3DMesh file using the Meta API,
+4. Create a Scene (Scene class) and add an agent with the renderable module (module is synonymous with game objects in Unity),
+5. Normalise the mesh,
+6. Push the scene to the render context; essentially telling the renderer what it needs to do each frame,
+7. Run the renderer.
+
+It is all relatively simple. The editor context represents the high level state and manages the lifetime of the library (RAII). You can have multiple render contexts although no more than two is suggested at one time. They allow scenes to be rendered and played.
+
+**Mesh Normalisation** is the process in which you turn the Meta instance of a Telltale file from any game and platform into the *common* mesh class. All the common classes can be found [here](https://github.com/Telltale-Modding-Group/Telltale-Editor/tree/main/TelltaleEditor/Source/Editor/Include/Common). This is done high level in Lua and is only part of the editor project so use the TelltaleEditor context and not the ToolContext!
+
+Similarly, **mesh specialisation** is the inverse of this. This is where we take this common format (eg Mesh/Scene/Rules) and turn it into an instance of a Telltale class which can then be written back to a file using the Meta API.
+
+These processes are very common and are the forefront of how the editor works in terms of managing lots of different versions of files.
 
 ## Telltale Formats
 
@@ -58,3 +80,7 @@ The way this is done is by first creating a render context and this will create 
 The scene runtime is managed completely by the render context it is owned by. The render context uses the job system and is a multithreaded double-buffered frame renderer where the generic agent updates and animation, etc, is run asynchronously and then rendered on the main thread. At one time, frame N is being rendered on the main thread (while in an render context update call) and frame N + 1 is being processed asynchronously simultaneously. 
 
 Using a render context is very simple and just involves constructing it, posting a scene to it, and keeping on calling update to move on to the next frame.
+
+## Scripting
+
+This project supports three Lua versions as different and older versions of games use them as well. See the [scripting wiki page](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/Scripting-System) for information on this, as well as the [documentation for the Lua API](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/Script-Documentation).
