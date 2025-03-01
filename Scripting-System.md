@@ -6,6 +6,12 @@ The scripting system is responsible for executing, compiling and decompiling scr
 
 All library lua scripts can be found in the Dev folder in the repo. The [game registration script](#game-registration) as well as [classes registration script](#class-registration) can be found there. These are compiled into ZIP archives in releases. These scripts are responsible for all cross-platform and cross-game class definitions. Each game and platform (these, as well as a vendor, create what we call a 'game snapshot') has a specific set of classes in the game engine, in which each of them can be serialised with a specific file extension (eg d3dmesh). Follow the classes script for how this works.
 
+## Multithreaded Information
+
+The scripting system is not multithreaded. However, each of the worker threads in the Job Scheduler, as well as the main tool context all have their own Lua manager state. This allows scripts to be run on any thread. The key point is that they run *in isolation*. This is explained further in the Gitbook documentation (see below).
+
+For serialisation, normalisation and specialisation, which Lua state a scripting meta class uses is not defined and any can be used. This means the code in them should be completely isolated and not access any other globals unless its specifically said that they will exist.
+
 ## Game Registration
 
 All games are registered along with all of their associated data (lua versions, encryption keys, IDs, etc) in the Games.lua script. Each game table has to have the following keys:
