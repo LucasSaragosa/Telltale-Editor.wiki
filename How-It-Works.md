@@ -33,7 +33,7 @@ The Telltale Editor class inside TelltaleEditor.hpp is where this is found. Like
 
 ## Overview
 
-At the core of the Telltale Editor, it comes down to the simple workflow of how files are edited. The list below shows the common way of how we would preview a mesh:
+At the core of the Telltale Editor, it comes down to the simple workflow of how files are edited. The list below shows the common way of how we would preview a mesh, as an example:
 
 1. Create the editor context (TelltaleEditor class),
 2. Create a render context (RenderContext class) which creates a window on your computer which it will be rendered to,
@@ -67,7 +67,11 @@ You can do the following out of the box:
 2. Run the executable with command line arguments, running custom high-level scripts to aid modding or executing specific commands,
 3. Modify the code to do more advanced modding, for example you can run custom scenes in a custom way modifying existing C++ code.
 
-See the section on command line arguments in the main wiki page. You can do loads from there without needing to modify any C/C++ code.
+See the section on [command line arguments](#command-line) for more information. You can do loads from there without needing to modify any C/C++ code.
+
+## Command Line
+
+There are a variety of options you can choose from when running the Telltale Editor from the command line. Try running it with 'usage' as one argument and it will display all possible commands you can do.
 
 ## Running scenes
 
