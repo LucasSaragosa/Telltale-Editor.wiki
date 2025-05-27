@@ -5,8 +5,9 @@
 3. [Overview](#overview)
 4. [Overview and File Formats](#telltale-formats)
 5. [Ways of using this project](#Ways-of-using-the-library)
-6. [Running Scenes](#scene-api)
-7. [Lua Scripting & Documentation](#scripting)
+6. [Command Line](#command-line)
+7. [Running Scenes](#scene-api)
+8. [Lua Scripting & Documentation](#scripting)
 
 ## Build System
 
