@@ -7,7 +7,7 @@
 5. [Ways of using this project](#Ways-of-using-the-library)
 6. [Command Line](#command-line)
 7. [Running Scenes](#scene-api)
-8. [Lua Scripting & Documentation](#scripting)
+8. [C++ Documentation](#Docs)
 
 ## Build System
 
@@ -86,6 +86,6 @@ The scene runtime is managed completely by the render context it is owned by. Th
 
 Using a render context is very simple and just involves constructing it, posting a scene to it, and keeping on calling update to move on to the next frame.
 
-## Scripting
+## Docs
 
-This project supports three Lua versions as different and older versions of games use them as well. See the [scripting wiki page](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/Scripting-System) for information on this, as well as the [documentation for the Lua API](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/Script-Documentation).
+All documentation is found on the [Gitbook](https://telltale-editor.gitbook.io/documentation-for-the-telltale-editor) page. See the internal workings part for the internal documentation.
