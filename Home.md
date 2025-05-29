@@ -4,8 +4,7 @@ The Telltale Editor is an all-in-one Telltale modding tool as well as remake of 
 
 #### Tutorials and Documentation
 
-If you want to start modding, see the [modding](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/Modding) page.
-Here you will also find all of the documentation links.
+If you want to start modding, see the [Gitbook](https://telltale-editor.gitbook.io/documentation-for-the-telltale-editor) documentation for everything you will need to know.
 
 If you are more interested in how the actual implementation of this library works under the hood, see the [How it Works](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/How-it-works) page.
 
