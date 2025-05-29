@@ -1,10 +1,12 @@
 ### Telltale Editor
 
-This tool provides a multitude of editors for files and game data from games made in the Telltale Tool. 
+The Telltale Editor is an all-in-one Telltale modding tool as well as remake of the Telltale Tool. See the releases tab in the main page for pre-built binaries and releases. You can also build it yourself.
 
-#### How it Works
+#### Tutorials and Documentation
 
-Learn about how this tool works in the [How it Works](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/How-it-works) page. Here you can find out how to programatically use this to make your own mods and automate your modding.
+If you want to start modding, see the [modding](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/Modding) page.
+
+If you are more interested in how the actual implementation of this library works under the hood, see the [How it Works](https://github.com/Telltale-Modding-Group/Telltale-Editor/wiki/How-it-works) page.
 
 #### Roadmap
 
